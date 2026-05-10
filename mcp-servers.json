@@ -1,0 +1,28 @@
+{
+  "mcp": {
+    "servers": {
+      "drawio": {
+        "url": "https://mcp.draw.io/mcp",
+        "transport": "streamable-http"
+      },
+      "drawio-local": {
+        "command": "npx",
+        "args": ["-q", "@drawio/mcp"]
+      },
+      "github": {
+        "command": "docker",
+        "args": [
+          "run", "-i", "--rm",
+          "-e", "GITHUB_PERSONAL_ACCESS_TOKEN",
+          "ghcr.io/github/github-mcp-server",
+          "stdio",
+          "--toolsets=default"
+        ]
+      },
+      "sequential-thinking": {
+        "command": "npx",
+        "args": ["-y", "@modelcontextprotocol/server-sequential-thinking"]
+      }
+    }
+  }
+}
